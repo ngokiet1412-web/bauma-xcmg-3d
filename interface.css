@@ -1,0 +1,125 @@
+.app-header { min-height: 58px; }
+.hdr-title { font-size: 17px; letter-spacing: -0.02em; }
+.hdr-right { gap: 6px; }
+button:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+}
+.overview .sidebar, .overview .sticky-nav, .overview .part-details, .overview #btn-sb { display: none; }
+.overview .content-wrap { max-width: 1280px; padding-block-start: 24px; }
+.overview .mech-wrapper { gap: 16px; }
+.overview-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+}
+.overview-head h2 { font-size: clamp(25px, 3.5vw, 38px); margin: 0 0 5px; letter-spacing: -0.04em; line-height: 1.1; }
+.overview-head p, .reference-note { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.mechanism-field { display: grid; gap: 5px; font-size: 12px; color: var(--muted); width: min(100%, 315px); }
+.mechanism-field select {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 10px;
+}
+.topology {
+  padding: clamp(12px, 2vw, 22px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.topology h3 { margin: 0 0 14px; font-size: 16px; }
+.flow-nodes { display: grid; grid-template-columns: repeat(var(--groups, 3), minmax(0, 1fr)); gap: 10px 22px; }
+.flow-group { display: grid; align-content: start; gap: 6px; position: relative; min-width: 0; }
+.flow-group h4 { margin: 0 0 2px; font-size: 12px; font-weight: 650; color: var(--muted); }
+.flow-path .flow-group + .flow-group::before {
+  content: "→";
+  position: absolute;
+  color: var(--green);
+  font-size: 17px;
+  top: 40px;
+  left: -20px;
+}
+.flow-node {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  padding: 7px 9px;
+  min-height: 52px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--card);
+  cursor: pointer;
+  font: inherit;
+}
+.flow-node:hover { border-color: var(--accent); }
+.flow-node img { width: 37px; height: 37px; flex: none; border-radius: 4px; object-fit: cover; background: var(--panel-2); }
+.flow-node span { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.flow-node strong { font-size: 14px; overflow-wrap: anywhere; }
+.flow-node small { font-size: 12px; line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
+.flow-node em { font-style: normal; color: var(--muted); }
+.topology .reference-note { margin-top: 12px; background: var(--panel); }
+.mechanism-detail summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 650;
+  list-style: none;
+}
+.mechanism-detail summary::-webkit-details-marker { display: none; }
+.mechanism-detail summary::before { content: "▸"; color: var(--muted); }
+.mechanism-detail[open] summary::before { content: "▾"; }
+.mech-3d-box { height: auto; }
+.canvas-mech-holder { height: clamp(240px, 36vh, 385px); flex: none; }
+.dual-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "photo model"; }
+.studio-card { grid-area: model; }
+.photo-inspector { grid-area: photo; }
+.pane-label { width: 100%; color: #e2e8f0; font-size: 12px; margin: 0; }
+.anatomy-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+.sb-item { width: 100%; color: var(--text); text-align: left; font: inherit; }
+.part-details { display: grid; gap: 14px; }
+.photo-viewport { touch-action: pan-y; }
+.photo-viewport.zoomed, canvas#c3d, canvas#cMech { touch-action: none; }
+.big-scope-hdr { flex-wrap: wrap; gap: 3px 10px; }
+.step-card[type="button"] { display: block; text-align: left; color: var(--text); font: inherit; cursor: pointer; }
+.hdr-right button[aria-pressed="true"] { background: var(--accent-soft); color: var(--text); border-color: var(--accent); }
+#scope-mode-lbl { color: #a5d8ff; }
+@media (max-width: 1024px) {
+  .dual-stage, .dual-stage.tall { grid-template-columns: minmax(0, 1fr); grid-template-areas: "photo" "model"; height: auto; }
+  .dual-stage.tall .studio-card { height: min(640px, 88dvh); }
+}
+@media (max-width: 720px) {
+  body { height: 100dvh; }
+  .app-header { gap: 5px 12px; padding: 7px 10px; }
+  .hdr-left { flex: 1 0 100%; }
+  .hdr-right .btn { min-height: 34px; padding-inline: 7px; font-size: 12px; }
+  .overview .content-wrap, .content-wrap { padding: 14px 12px 22px; }
+  .flow-nodes { grid-template-columns: 1fr; gap: 14px; }
+  .flow-path .flow-group + .flow-group::before { inset: -17px auto auto 12px; content: "↓"; }
+  .sidebar { position: absolute; top: 0; bottom: 0; left: 0; z-index: 25; width: min(89vw, 330px); }
+  .app-body { position: relative; }
+  .sticky-nav { position: static; padding: 9px 12px; }
+  .comp-big-title { font-size: 16px; }
+  .studio-card, .photo-inspector { height: 365px; }
+  .c-btn, .st-pill { min-height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
