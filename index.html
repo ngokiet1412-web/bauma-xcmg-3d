@@ -722,7 +722,7 @@
     <nav class="hdr-right" aria-label="Chế độ xem">
       <button class="btn" id="tab-mech" aria-pressed="true" onclick="switchMode('mech')">Sơ đồ hệ thống</button>
       <button class="btn" id="tab-single" aria-pressed="false" onclick="switchMode('single')">Ảnh &amp; 3D</button>
-      <button class="btn btn-sm" id="btn-sb" aria-controls="sidebar" aria-expanded="false" onclick="toggleSidebar()">Linh kiện</button>
+      <button class="btn btn-sm hidden" id="btn-sb" aria-controls="sidebar" aria-expanded="false" onclick="toggleSidebar()">Linh kiện</button>
       <button class="btn btn-sm" id="btn-theme" onclick="toggleTheme()">Nền sáng</button>
     </nav>
   </header>
@@ -2105,6 +2105,7 @@
       document.getElementById("app-body").classList.toggle("overview", overview);
       document.getElementById("tab-single").setAttribute("aria-pressed", String(!overview));
       document.getElementById("tab-mech").setAttribute("aria-pressed", String(overview));
+      document.getElementById("btn-sb").classList.toggle("hidden", overview);
       document.getElementById("view-single-wrap").classList.toggle("hidden", overview);
       document.getElementById("view-mech-wrap").classList.toggle("hidden", !overview);
       setSidebar(!overview && !window.matchMedia("(max-width: 720px)").matches);
@@ -2127,7 +2128,7 @@
     function initMechanismsUI() {
       const select = document.getElementById("mech-select");
       MECHS.forEach(mech => {
-        const name = mech.short.replace(/^\d+\.\s*/, "").replace(/\s*⭐$/, "");
+        const name = mech.short.replace(/^\d+\.\s*(?:Cơ chế\s+)?/, "").replace(/\s*⭐$/, "");
         select.add(new Option(name, mech.id));
       });
       select.addEventListener("change", () => selectMechanism(select.value));
