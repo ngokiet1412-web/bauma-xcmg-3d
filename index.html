@@ -474,7 +474,7 @@
     }
 
     /* ============================================================
-       TAB 2: FULL-WIDTH 3D SIGNAL MECHANISM SIMULATOR
+       TAB 2: COMPONENT GROUPS
        ============================================================ */
     .mech-wrapper {
       display: flex;
@@ -501,29 +501,7 @@
       flex-wrap: wrap;
       gap: 8px;
     }
-    .step-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .st-pill {
-      background: rgba(30, 41, 59, 0.95);
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      color: #e2e8f0;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .st-pill:hover { border-color: #34d399; }
-    .st-pill.active {
-      background: #059669;
-      border-color: #34d399;
-      color: #fff;
-    }
-    .canvas-mech-holder {
+.canvas-mech-holder {
       flex: 1;
       position: relative;
     }
@@ -544,16 +522,7 @@
       flex-direction: column;
       gap: 12px;
     }
-    .wave-and-steps {
-      display: grid;
-      grid-template-columns: 340px 1fr;
-      gap: 16px;
-      align-items: stretch;
-    }
-    @media (max-width: 960px) {
-      .wave-and-steps { grid-template-columns: 1fr; }
-    }
-    .big-scope {
+.big-scope {
       background: #060b14;
       border: 1.5px solid #1e3a5f;
       border-radius: 10px;
@@ -575,32 +544,7 @@
       flex: 1;
       display: block;
     }
-    .steps-3col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-    }
-    .step-card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 9px;
-      padding: 11px 13px;
-      font-size: 14px;
-      line-height: 1.52;
-    }
-    .step-card.hi {
-      border-color: var(--green);
-      background: var(--green-bg);
-    }
-    .step-card b {
-      display: block;
-      font-size: 12px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-
-    /* READING CARDS: LARGE COMFORTABLE TYPOGRAPHY */
+/* READING CARDS: LARGE COMFORTABLE TYPOGRAPHY */
     .info-two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -720,7 +664,7 @@
       <h1 class="hdr-title">Bauma XCMG</h1>
     </div>
     <nav class="hdr-right" aria-label="Chế độ xem">
-      <button class="btn" id="tab-mech" aria-pressed="true" onclick="switchMode('mech')">Sơ đồ hệ thống</button>
+      <button class="btn" id="tab-mech" aria-pressed="true" onclick="switchMode('mech')">Nhóm linh kiện</button>
       <button class="btn" id="tab-single" aria-pressed="false" onclick="switchMode('single')">Ảnh &amp; 3D</button>
       <button class="btn btn-sm hidden" id="btn-sb" aria-controls="sidebar" aria-expanded="false" onclick="toggleSidebar()">Linh kiện</button>
       <button class="btn btn-sm" id="btn-theme" onclick="toggleTheme()">Nền sáng</button>
@@ -757,7 +701,7 @@
         </div>
         <div style="display:flex; gap:8px; align-items:center;">
           <button class="btn btn-sm" id="btn-go-mech" onclick="jumpToItemMechanism()" style="border-color:var(--green-bd); color:var(--green);">
-            Xem trên sơ đồ →
+            Xem nhóm linh kiện
           </button>
           </div>
       </div>
@@ -773,7 +717,8 @@
             <!-- LEFT: CLEAN HIGH-DETAIL 3D STUDIO -->
             <div class="studio-card">
               <div class="pane-bar">
-                <h3 class="pane-label">Mô hình minh họa</h3>
+                <h3 class="pane-label">Mô hình 3D tham khảo</h3>
+                <p class="pane-note">Dựng thủ công từ ảnh. Tỉ lệ, mặt khuất và vị trí cổng chưa được kiểm chứng.</p>
                 <div class="cam-btns">
                   <button class="c-btn" onclick="setCamPreset('iso')">Góc 3D</button>
                   <button class="c-btn" onclick="setCamPreset('front')">⏺️ Mặt trước</button>
@@ -816,7 +761,7 @@
           <!-- CLICKABLE ANATOMY CARDS: 1 CLICK ROTATES & ZOOMS THE 3D MODEL -->
           <div class="anatomy-section">
             <div class="sec-label">
-              <span>Chi tiết trên mô hình</span>
+              <span>Các vị trí được đánh dấu trên mô hình</span>
               <button class="btn btn-sm" onclick="clearHotspot()">👁️ Nhìn tổng thể cả khối</button>
             </div>
             <div class="anatomy-grid" id="anatomy-grid"></div>
@@ -829,10 +774,10 @@
         <section id="view-mech-wrap" class="mech-wrapper" aria-labelledby="overview-title">
           <div class="overview-head">
             <div>
-              <h2 id="overview-title">Sơ đồ hệ thống</h2>
+              <h2 id="overview-title">Linh kiện tại Bauma</h2>
               <p>Chọn linh kiện để xem ảnh Bauma, mô hình và thông số tham chiếu.</p>
             </div>
-            <label class="mechanism-field">Cơ chế tín hiệu
+            <label class="mechanism-field">Chủ đề
               <select id="mech-select"></select>
             </label>
           </div>
@@ -842,47 +787,39 @@
             <p class="reference-note" id="topology-note"></p>
           </section>
           <details id="mechanism-detail" class="mechanism-detail">
-            <summary>Diễn hoạt tín hiệu 3D</summary>
+            <summary>Xem nhóm linh kiện dưới dạng 3D</summary>
             <div class="mech-3d-box">
               <div class="step-walk-bar">
-                <div class="step-pills" id="step-pills"></div>
+                <button class="c-btn" onclick="resetGroupCamera()">Vừa khung</button>
                 <div class="cam-btns">
-                  <button class="c-btn" id="btn-slow" onclick="toggleSlowPulse()">Chạy chậm</button>
-                  <button class="c-btn" id="btn-pause" onclick="togglePausePulse()">Dừng xung</button>
-                  <button class="c-btn" aria-label="Phóng to chuỗi" onclick="zoomMechanism(1.2)">+</button>
-                  <button class="c-btn" aria-label="Thu nhỏ chuỗi" onclick="zoomMechanism(0.83)">−</button>
+                  <button class="c-btn" aria-label="Phóng to nhóm linh kiện" onclick="zoomMechanism(1.2)">+</button>
+                  <button class="c-btn" aria-label="Thu nhỏ nhóm linh kiện" onclick="zoomMechanism(0.83)">−</button>
                 </div>
               </div>
               <div class="canvas-mech-holder">
-                <canvas id="cMech" aria-label="Mô hình minh họa các linh kiện trong chuỗi tín hiệu"></canvas>
+                <canvas id="cMech" aria-label="Các mô hình hình dáng đặt cạnh nhau để so sánh"></canvas>
               </div>
             </div>
           </details>
         </section>
 
-        <!-- =======================================================
-             SHARED LIVE OSCILLOSCOPE & SIGNAL TRANSFORMATION CARDS
-             ======================================================= -->
-        <div class="signal-panel">
-          <div class="sec-label" style="margin-bottom:0;">
-            <span id="sig-panel-title">⚡ CƠ CHẾ ĐI CỦA TÍN HIỆU QUA LINH KIỆN NÀY (VẬT LÝ ➔ BIẾN ĐỔI ➔ DẠNG XUNG TRÊN DÂY):</span>
-          </div>
-          <div class="wave-and-steps">
-            <div class="big-scope">
-              <div class="big-scope-hdr">
-                <span>Dạng sóng minh họa</span>
-                <span id="scope-mode-lbl">CAN_H / CAN_L</span>
+        <details class="signal-panel" id="wave-example">
+          <summary>Dạng sóng minh họa</summary>
+          <p class="reference-note">Sóng do trang tạo để giải thích nguyên lý. Loại tín hiệu trên từng máy cần được xác nhận bằng tài liệu đúng model hoặc số đo.</p>
+          <div class="big-scope">
+            <div class="big-scope-hdr">
+              <span id="scope-mode-lbl">CAN_H / CAN_L</span>
+              <div class="cam-btns">
+                <button class="c-btn" id="btn-slow" onclick="toggleSlowPulse()">Chạy chậm</button>
+                <button class="c-btn" id="btn-pause" onclick="togglePausePulse()">Dừng xung</button>
               </div>
-              <canvas id="cWave"></canvas>
             </div>
-            <div class="steps-3col" id="sig-cards-box"></div>
+            <canvas id="cWave"></canvas>
           </div>
-        </div>
+        </details>
 
-        <!-- =======================================================
-             POSITION, VERIFIED SPECS, FUNCTION & THINH KIM LESSON
-             ======================================================= -->
         <div class="part-details">
+          <p class="reference-note part-note">Ảnh chụp tại gian hàng. Các ghi chú về thông số, chức năng và vị trí lắp cần đối chiếu với tài liệu của đúng thiết bị.</p>
           <div class="meta-strip">
           <div class="meta-card">
             <span>Vị trí lắp tham khảo</span>
@@ -1032,7 +969,6 @@
     let curPhotoIdx = 0;
     let curHotspot = -1;       // -1 = tổng thể, 0..3 = đang soi cận cảnh bộ phận
     let curMechId = "MECH_IMU";
-    let curMechStep = -1;      // -1 = toàn chuỗi, 0..3 = bước đang zoom
     let filterKey = "ALL";
 
     // Trạng thái Camera 3D mượt (lerp) cho Tab 1
@@ -1181,7 +1117,7 @@
     photoVp.addEventListener("dblclick", resetPhotoZoom);
 
     // =========================================================================
-    // DỰNG HÌNH 3D CHI TIẾT CAO (CÓ LÕI CHÂN GIẮC M12, ĐẦU ỐC, ĐÈN LED, BÓNG ĐỔ)
+    // DỰNG HÌNH KHỐI MINH HỌA
     // =========================================================================
     function makeBoxMesh(cx, cy, cz, sx, sy, sz, color) {
       const hx = sx/2, hy = sy/2, hz = sz/2;
@@ -1232,21 +1168,8 @@
       return { verts, faces, color };
     }
 
-    // Tạo cụm giắc tròn công nghiệp M12 / SMA có vỏ ren kim loại + lõi đen + chân đồng mạ vàng bên trong!
-    function addDetailedM12(M, cx, cy, cz, r, len, axis, dirSign, shellCol) {
-      M.push(makeCylMesh(cx, cy, cz, r, len, axis, shellCol, 16));
-      const off = (len * 0.51) * dirSign;
-      const ix = axis === "X" ? cx + off : cx;
-      const iy = axis === "Y" ? cy + off : cy;
-      const iz = axis === "Z" ? cz + off : cz;
-      M.push(makeCylMesh(ix, iy, iz, r * 0.72, 0.35, axis, "#111827", 14));
-      const pinOff = r * 0.36;
-      const pinCoords = [[0,0], [pinOff,0], [-pinOff,0], [0,pinOff], [0,-pinOff]];
-      pinCoords.forEach(([u, v]) => {
-        if (axis === "Z") M.push(makeCylMesh(ix + u, iy + v, iz + 0.15*dirSign, r*0.13, 0.45, "Z", "#fbbf24", 8));
-        else if (axis === "X") M.push(makeCylMesh(ix + 0.15*dirSign, iy + u, iz + v, r*0.13, 0.45, "X", "#fbbf24", 8));
-        else M.push(makeCylMesh(ix + u, iy + 0.15*dirSign, iz + v, r*0.13, 0.45, "Y", "#fbbf24", 8));
-      });
+    function addConnectorHousing(meshes, x, y, z, radius, length, axis, color) {
+      meshes.push(makeCylMesh(x, y, z, radius, length, axis, color, 16));
     }
 
     const MESH_CACHE = {};
@@ -1264,14 +1187,14 @@
           M.push(makeCylMesh(sx, 2.9, sz, 1.15, 0.8, "Y", CHROME, 6));
         }
         M.push(makeCylMesh(0, -0.6, 0, 2.8, 1.5, "Y", ALUM, 16));
-        addDetailedM12(M, 0, -3.5, 0, 2.1, 4.6, "Y", -1, CHROME);
+        addConnectorHousing(M, 0, -3.5, 0, 2.1, 4.6, "Y", CHROME);
 
       } else if (shape === "TILT_DUAL_M12") {
         M.push(makeBoxMesh(0, 1.2, 0, 24, 2.2, 15, GUNMETAL));
         M.push(makeBoxMesh(0, 4.7, 0, 18.5, 5.2, 12.5, BLACK));
         M.push(makeBoxMesh(0, 7.4, 0, 11, 0.35, 4.4, WHITE_CAB));
-        addDetailedM12(M, -11.4, 4.2, 1.8, 2.0, 4.5, "X", -1, BRASS);
-        addDetailedM12(M,  11.4, 4.2, 1.8, 2.0, 4.5, "X",  1, BRASS);
+        addConnectorHousing(M, -11.4, 4.2, 1.8, 2.0, 4.5, "X", BRASS);
+        addConnectorHousing(M,  11.4, 4.2, 1.8, 2.0, 4.5, "X", BRASS);
         for (const sx of [-10.5, 10.5]) for (const sz of [-5.8, 5.8]) {
           M.push(makeCylMesh(sx, 2.5, sz, 1.1, 0.8, "Y", CHROME, 6));
         }
@@ -1282,7 +1205,7 @@
         M.push(makeCylMesh(0, 10.4, 0, 7.3, 1.0, "Y", DARK_ALUM, 24));
         M.push(makeCylMesh(0, 12.2, 0, 2.3, 2.6, "Y", ALUM, 16));
         M.push(makeCylMesh(0, 14.4, 0, 1.35, 3.4, "Y", GUNMETAL, 14));
-        addDetailedM12(M, 7.8, 4.2, 0, 1.9, 4.0, "X", 1, BRASS);
+        addConnectorHousing(M, 7.8, 4.2, 0, 1.9, 4.0, "X", BRASS);
 
       } else if (shape === "SHEAR_BEAM_LOADCELL") {
         M.push(makeBoxMesh(0, 4.2, 0, 29, 7.2, 6.6, CHROME));
@@ -1299,8 +1222,8 @@
         for (let y = 3.5; y <= 13; y += 3.8) {
           M.push(makeBoxMesh(0, y, 9.2, 23.5, 0.85, 0.5, "#15803d"));
         }
-        addDetailedM12(M, 9.2, 13.5, 9.6, 1.45, 2.4, "Z", 1, HV_ORANGE);
-        addDetailedM12(M, 12.2, 13.5, 9.6, 1.45, 2.4, "Z", 1, HV_ORANGE);
+        addConnectorHousing(M, 9.2, 13.5, 9.6, 1.45, 2.4, "Z", HV_ORANGE);
+        addConnectorHousing(M, 12.2, 13.5, 9.6, 1.45, 2.4, "Z", HV_ORANGE);
         M.push(makeCylMesh(-11.5, 8.0, 9.5, 1.15, 2.2, "Z", CHROME, 12));
         M.push(makeCylMesh(-8.5, 8.0, 9.5, 1.15, 2.2, "Z", CHROME, 12));
 
@@ -1311,7 +1234,7 @@
           M.push(makeBoxMesh(bx, 8.2, 9.2, 2.3, 1.2, 2.6, BRASS));
           M.push(makeCylMesh(bx, 8.9, 9.7, 0.45, 0.5, "Y", "#0f172a", 10));
         }
-        addDetailedM12(M, 0, 6.2, 8.6, 1.5, 1.8, "Z", 1, BLACK);
+        addConnectorHousing(M, 0, 6.2, 8.6, 1.5, 1.8, "Z", BLACK);
         M.push(makeBoxMesh(-13.5, 2.2, 8.8, 3.2, 4.4, 3.2, ALUM));
         M.push(makeBoxMesh( 13.5, 2.2, 8.8, 3.2, 4.4, 3.2, ALUM));
 
@@ -1332,7 +1255,7 @@
       } else if (shape === "CURRENT_SENSOR") {
         M.push(makeBoxMesh(0, 5.5, 0, 16, 8.5, 11, BLACK));
         M.push(makeBoxMesh(0, 5.5, 0, 28, 1.6, 4.4, BRASS));
-        addDetailedM12(M, 9.2, 4.5, 4.8, 1.5, 2.4, "Z", 1, GUNMETAL);
+        addConnectorHousing(M, 9.2, 4.5, 4.8, 1.5, 2.4, "Z", GUNMETAL);
 
       } else if (shape === "GREEN_EAXLE") {
         M.push(makeCylMesh(0, 7.0, 0, 6.2, 11.5, "X", "#4ade80", 22));
@@ -1345,7 +1268,7 @@
         M.push(makeBoxMesh(-5.5, 7.5, 0, 15, 12, 14, ALUM));
         M.push(makeCylMesh(7.5, 7.0, 0, 6.5, 10.5, "X", BLACK, 22));
         M.push(makeCylMesh(13.2, 7.0, 0, 3.7, 2.2, "X", DARK_ALUM, 16));
-        addDetailedM12(M, -6.5, 14.2, 3.5, 1.35, 2.4, "Y", 1, HV_ORANGE);
+        addConnectorHousing(M, -6.5, 14.2, 3.5, 1.35, 2.4, "Y", HV_ORANGE);
 
       } else if (shape === "MOTOR_PUMP") {
         M.push(makeCylMesh(-5.5, 7.5, 0, 6.2, 15.0, "X", ALUM, 22));
@@ -1360,7 +1283,7 @@
         M.push(makeBoxMesh(0, 6.8, 0, 27, 11.5, 17, ALUM));
         M.push(makeBoxMesh(0, 12.8, 0, 24, 0.8, 14, DARK_ALUM));
         for (const cx of [-10, -5, 5, 10]) {
-          addDetailedM12(M, cx, 6.0, 9.4, 1.4, 2.5, "Z", 1, cx < 0 ? HV_ORANGE : BLACK);
+          addConnectorHousing(M, cx, 6.0, 9.4, 1.4, 2.5, "Z", cx < 0 ? HV_ORANGE : BLACK);
         }
 
       } else if (shape === "FINNED_ECU_DARK" || shape === "FINNED_ECU_SILVER" || shape === "THERMAL_ECU") {
@@ -1383,7 +1306,7 @@
         }
         M.push(makeBoxMesh(0, 9.4, 0, 5.5, 0.4, 7.5, "#1e3a8a"));
         for (let i = 0; i < 6; i++) {
-          addDetailedM12(M, -8.5 + i * 3.4, 3.5, 8.6, 1.15, 2.3, "Z", 1, BRASS);
+          addConnectorHousing(M, -8.5 + i * 3.4, 3.5, 8.6, 1.15, 2.3, "Z", BRASS);
         }
         M.push(makeBoxMesh(-13.2, 4.2, -1.5, 2.8, 4.4, 8.5, BLACK));
 
@@ -1404,7 +1327,7 @@
       } else if (shape === "COMPACT_M12_ECU") {
         M.push(makeBoxMesh(0, 4.2, 0, 22, 6.4, 14.5, ALUM));
         for (let i = 0; i < 5; i++) {
-          addDetailedM12(M, -7.2 + i * 3.6, 3.8, 8.2, 1.25, 2.4, "Z", 1, CHROME);
+          addConnectorHousing(M, -7.2 + i * 3.6, 3.8, 8.2, 1.25, 2.4, "Z", CHROME);
         }
 
       } else if (shape === "ACS_BRAKE_KIT") {
@@ -1416,25 +1339,25 @@
       } else if (shape === "TELEMATICS_BOX" || shape === "DUAL_ANT_RTK") {
         M.push(makeBoxMesh(0, 4.5, 0, 23, 7.2, 15, BLACK));
         if (shape === "TELEMATICS_BOX") {
-          addDetailedM12(M, -5.0, 4.5, -8.5, 1.15, 2.6, "Z", -1, BRASS);
-          addDetailedM12(M,  5.0, 4.5, -8.5, 1.15, 2.6, "Z", -1, BRASS);
+          addConnectorHousing(M, -5.0, 4.5, -8.5, 1.15, 2.6, "Z", BRASS);
+          addConnectorHousing(M,  5.0, 4.5, -8.5, 1.15, 2.6, "Z", BRASS);
         } else {
-          addDetailedM12(M, -8.5, 4.5, 8.5, 1.05, 2.4, "Z", 1, BRASS);
-          addDetailedM12(M, -4.5, 4.5, 8.5, 1.05, 2.4, "Z", 1, BRASS);
-          addDetailedM12(M,  0.0, 4.5, 8.5, 1.05, 2.4, "Z", 1, BRASS);
-          addDetailedM12(M,  7.2, 4.5, 8.8, 2.35, 3.0, "Z", 1, CHROME);
+          addConnectorHousing(M, -8.5, 4.5, 8.5, 1.05, 2.4, "Z", BRASS);
+          addConnectorHousing(M, -4.5, 4.5, 8.5, 1.05, 2.4, "Z", BRASS);
+          addConnectorHousing(M,  0.0, 4.5, 8.5, 1.05, 2.4, "Z", BRASS);
+          addConnectorHousing(M,  7.2, 4.5, 8.8, 2.35, 3.0, "Z", CHROME);
         }
 
       } else if (shape === "SAT_SLINK") {
         M.push(makeBoxMesh(0, 1.0, 0, 26, 1.6, 15, ALUM));
         M.push(makeBoxMesh(0, 4.2, 0, 20, 5.5, 14, WHITE_CAB));
         M.push(makeBoxMesh(0, 7.1, 0, 8.5, 0.35, 4.2, "#1e3a8a"));
-        addDetailedM12(M, 0, 3.5, 8.0, 1.5, 2.4, "Z", 1, BLACK);
+        addConnectorHousing(M, 0, 3.5, 8.0, 1.5, 2.4, "Z", BLACK);
 
       } else if (shape === "RADAR_77G") {
         M.push(makeBoxMesh(0, 4.0, 0, 15, 5.8, 15, BLACK));
         M.push(makeBoxMesh(0, 7.0, 0, 12.5, 0.35, 12.5, GUNMETAL));
-        addDetailedM12(M, 8.4, 3.5, 0, 1.3, 2.4, "X", 1, CHROME);
+        addConnectorHousing(M, 8.4, 3.5, 0, 1.3, 2.4, "X", CHROME);
 
       } else if (shape === "LIDAR_PUCK") {
         M.push(makeCylMesh(0, 2.2, 0, 7.8, 3.6, "Y", ALUM, 26));
@@ -1445,7 +1368,7 @@
         M.push(makeBoxMesh(0, 5.0, 0, 12.5, 9.5, 11.5, GUNMETAL));
         M.push(makeCylMesh(0, 5.0, 6.5, 3.6, 2.2, "Z", BLACK, 20));
         M.push(makeCylMesh(0, 5.0, 7.7, 2.5, 0.5, "Z", "#2563eb", 20));
-        addDetailedM12(M, 0, 5.0, -6.8, 1.3, 2.5, "Z", -1, BRASS);
+        addConnectorHousing(M, 0, 5.0, -6.8, 1.3, 2.5, "Z", BRASS);
 
       } else if (shape === "CAM_DOME_FISHEYE") {
         M.push(makeBoxMesh(0, 1.0, 0, 14, 1.4, 8, BLACK));
@@ -1627,6 +1550,14 @@
       tZoom = Math.max(0.65, Math.min(3.2, tZoom * factor));
     }
 
+    function hotspotLabel(item, index) {
+      const housingLabels = {
+        "XSID-001": ["Vỏ cảm biến", "Vị trí giắc trên mô hình", "Mặt đế"],
+        "HYAIDL-01": ["Vỏ hộp ghi", "Vị trí đèn báo trên mô hình", "Vị trí cổng trên mô hình"]
+      };
+      return housingLabels[item.code]?.[index] || item.callouts[index][3].replace(/^[①②③④⑤]\s*/, "");
+    }
+
     function focusHotspot(idx) {
       const item = ITEM_MAP[curId];
       if (!item || !item.callouts[idx]) return;
@@ -1634,7 +1565,8 @@
       autoSpin = false;
       document.getElementById("btn-spin").classList.remove("on");
 
-      const [cx, cy, cz, txt] = item.callouts[idx];
+      const [cx, cy, cz] = item.callouts[idx];
+      const txt = hotspotLabel(item, idx);
       // Tính góc xoay để đưa đúng mặt chứa bộ phận (cx, cy, cz) quay thẳng ra chính diện (+Z)
       if (Math.hypot(cx, cz) > 1.2) {
         tYaw = shortestYaw(yaw, Math.atan2(-cx, cz));
@@ -1795,40 +1727,9 @@
 
       const nodes = ids.map((id, i) => ({ id, item: ITEM_MAP[id], x: startX + i * spacing }));
 
-      // Dây dẫn & hạt xung tín hiệu chạy giữa các trạm
-      for (let i = 0; i < nodes.length - 1; i++) {
-        const pA = project3D(cMech, nodes[i].x + 10, 5.0, 0, mYaw, mPitch, mZoom, mPanX, mPanY, baseS);
-        const pB = project3D(cMech, nodes[i+1].x - 10, 5.0, 0, mYaw, mPitch, mZoom, mPanX, mPanY, baseS);
-        const pM = project3D(cMech, (nodes[i].x + nodes[i+1].x) * 0.5, 10.5, 0, mYaw, mPitch, mZoom, mPanX, mPanY, baseS);
-
-        const stepActive = (curMechStep === -1 || curMechStep === i || (i === nodes.length - 2 && curMechStep >= i));
-
-        ctxM.save();
-        ctxM.beginPath();
-        ctxM.moveTo(pA.sx, pA.sy);
-        ctxM.quadraticCurveTo(pM.sx, pM.sy, pB.sx, pB.sy);
-        ctxM.strokeStyle = stepActive ? "#10b981" : "rgba(100, 116, 139, 0.35)";
-        ctxM.lineWidth = (stepActive ? 3.5 : 2.0) * dpr;
-        ctxM.stroke();
-
-        if (stepActive) {
-          for (let k = 0; k < 3; k++) {
-            const t = ((animPhase * 0.55) + k * 0.33) % 1;
-            const qx = (1-t)*(1-t)*pA.sx + 2*(1-t)*t*pM.sx + t*t*pB.sx;
-            const qy = (1-t)*(1-t)*pA.sy + 2*(1-t)*t*pM.sy + t*t*pB.sy;
-            ctxM.beginPath();
-            ctxM.arc(qx, qy, 5.2 * dpr, 0, Math.PI * 2);
-            ctxM.fillStyle = "#fde047";
-            ctxM.fill();
-          }
-        }
-        ctxM.restore();
-      }
-
       mechNodeScreenPts = [];
-      nodes.forEach((nd, idx) => {
-        const isSel = (nd.id === curId);
-        const isStepNode = (curMechStep !== -1 && (idx === curMechStep || idx === curMechStep + 1));
+      nodes.forEach(nd => {
+        const isSel = nd.id === curId;
         const meshes = getComponentMeshes(nd.item.shape);
         const cScr = drawComponent3D(cMech, ctxM, meshes, nd.x, 0, 0, 0.85, mYaw, mPitch, mZoom, mPanX, mPanY, baseS);
         mechNodeScreenPts.push({
@@ -1837,7 +1738,7 @@
         });
 
         const label = project3D(cMech, nd.x, -7, 0, mYaw, mPitch, mZoom, mPanX, mPanY, baseS);
-        drawNodeCode(ctxM, label.sx, label.sy, codeWidth, nd.item.code, isSel || isStepNode);
+        drawNodeCode(ctxM, label.sx, label.sy, codeWidth, nd.item.code, isSel);
       });
     }
 
@@ -1845,34 +1746,12 @@
       tmZoom = Math.max(0.5, Math.min(2.6, tmZoom * factor));
     }
 
-    function focusMechStep(stepIdx) {
-      curMechStep = stepIdx;
-      document.querySelectorAll(".st-pill").forEach(p => {
-        const active = Number(p.getAttribute("data-st")) === stepIdx;
-        p.classList.toggle("active", active);
-        p.setAttribute("aria-pressed", String(active));
-      });
-      document.querySelectorAll("#sig-cards-box .step-card").forEach((c, i) => {
-        c.classList.toggle("hi", stepIdx === i);
-      });
-
-      const mech = MECH_MAP[curMechId];
-      const N = mech.chain.length;
-      const spacing = 34;
-      const startX = -((N - 1) * spacing) / 2;
-
-      if (stepIdx === -1) {
-        tmYaw = -0.08; tmPitch = 0.28; tmZoom = 1; tmPanX = 0; tmPanY = 0;
-      } else {
-        // Phóng cận cảnh đúng cặp linh kiện của bước đang chọn!
-        const iA = Math.min(stepIdx, N - 2);
-        const midX = startX + (iA + 0.5) * spacing;
-        tmYaw = -0.06;
-        tmPitch = 0.26;
-        tmZoom = 1.62;
-        tmPanX = -midX;
-        tmPanY = -1;
-      }
+    function resetGroupCamera() {
+      tmYaw = -0.08;
+      tmPitch = 0.28;
+      tmZoom = 1;
+      tmPanX = 0;
+      tmPanY = 0;
     }
 
     // =========================================================================
@@ -1891,9 +1770,7 @@
         ctxW.beginPath(); ctxW.moveTo(0, H * frac); ctxW.lineTo(W, H * frac); ctxW.stroke();
       }
 
-      const item = ITEM_MAP[curId];
-      const mech = MECH_MAP[mode === "mech" ? curMechId : item.mechId];
-      const wt = mech ? mech.waveType : "CAN";
+      const wt = MECH_MAP[curMechId].waveType;
       const bits = [1,0,1,1,0,0,1,0,1,1,1,0,0,1,0,1];
       ctxW.font = `600 ${Math.round(10.5 * dpr)}px "Segoe UI", sans-serif`;
 
@@ -1965,11 +1842,11 @@
         ctxW.strokeStyle = "#fde047";
         ctxW.lineWidth = 2.5 * dpr;
         ctxW.beginPath(); ctxW.moveTo(ppsX, H * 0.85); ctxW.lineTo(ppsX, H * 0.12); ctxW.stroke();
-        ctxW.fillStyle = "#fde047"; ctxW.fillText("Xung đồng bộ giờ PPS/CPLD (khớp đúng 1 ms)", 8 * dpr, H * 0.16);
-        ctxW.fillStyle = "#e9d5ff"; ctxW.fillText("Video không nén 6 Gbps + Nguồn PoC chung 1 lõi cáp", 8 * dpr, H * 0.93);
+        ctxW.fillStyle = "#fde047"; ctxW.fillText("Xung đồng bộ PPS minh họa", 8 * dpr, H * 0.16);
+        ctxW.fillStyle = "#e9d5ff"; ctxW.fillText("Ví dụ minh họa tín hiệu trên cáp đồng trục", 8 * dpr, H * 0.93);
 
       } else if (wt === "RF") {
-        document.getElementById("scope-mode-lbl").textContent = "Sóng 433 MHz PL d / Vi sai 2 Ăng-ten RTK";
+        document.getElementById("scope-mode-lbl").textContent = "Ví dụ mô phỏng tín hiệu vô tuyến";
         ctxW.beginPath();
         ctxW.strokeStyle = "#38bdf8";
         ctxW.lineWidth = 1.8 * dpr;
@@ -1979,7 +1856,7 @@
           if (x === 0) ctxW.moveTo(x, y); else ctxW.lineTo(x, y);
         }
         ctxW.stroke();
-        ctxW.fillStyle = "#7dd3fc"; ctxW.fillText("Gói sóng mang + Nhịp tim an toàn (Mất sóng tự khóa van)", 8 * dpr, H * 0.16);
+        ctxW.fillStyle = "#7dd3fc"; ctxW.fillText("Ví dụ các đoạn sóng mang có biên độ khác nhau", 8 * dpr, H * 0.16);
 
       } else {
         document.getElementById("scope-mode-lbl").textContent = "Cao áp 640V DC cách ly hoàn toàn 24V DC";
@@ -1993,43 +1870,8 @@
     }
 
     // =========================================================================
-    // CẬP NHẬT DỮ LIỆU KHI CHỌN LINH KIỆN HOẶC ĐỔI CHẾ ĐỘ
+    // CẬP NHẬT DỮ LIỆU KHI CHỌN LINH KIỆN
     // =========================================================================
-    function renderSignalCards() {
-      const box = document.getElementById("sig-cards-box");
-      box.innerHTML = "";
-      if (mode === "single") {
-        const it = ITEM_MAP[curId];
-        document.getElementById("sig-panel-title").textContent =
-          `⚡ CƠ CHẾ TÍN HIỆU ĐI QUA ${it.code} (VẬT LÝ ➔ XỬ LÝ NỘI BỘ ➔ TÍN HIỆU DÂY DẪN):`;
-        [
-          ["1. Đại lượng vật lý / Đầu vào", it.sigIn],
-          ["2. Cơ chế biến đổi bên trong linh kiện", it.sigProc],
-          ["3. Dạng tín hiệu xuất ra dây / mạng", it.sigOut]
-        ].forEach(([t, b]) => {
-          const d = document.createElement("div");
-          d.className = "step-card";
-          d.innerHTML = `<b>${t}</b>${b}`;
-          box.appendChild(d);
-        });
-      } else {
-        const m = MECH_MAP[curMechId];
-        document.getElementById("sig-panel-title").textContent = `⚡ ${m.title.toUpperCase()}:`;
-        m.stages.forEach(([t, b], idx) => {
-          const d = document.createElement("button");
-          d.type = "button";
-          d.className = "step-card" + (curMechStep === idx ? " hi" : "");
-          d.onclick = () => {
-            mechanismDetail.open = true;
-            focusMechStep(idx);
-            mechanismDetail.scrollIntoView({ block: "start" });
-          };
-          d.innerHTML = `<b>${t}</b>${b}`;
-          box.appendChild(d);
-        });
-      }
-    }
-
     function selectItem(id, scrollSb) {
       const it = ITEM_MAP[id];
       if (!it) return;
@@ -2054,8 +1896,8 @@
       // Cập nhật thẻ Giải phẫu chi tiết 1 chạm
       const ag = document.getElementById("anatomy-grid");
       ag.innerHTML = "";
-      (it.callouts || []).forEach((c, idx) => {
-        const cleanTxt = c[3].replace(/^[①②③④⑤]\s*/, "");
+      (it.callouts || []).forEach((_, idx) => {
+        const cleanTxt = hotspotLabel(it, idx);
         const btn = document.createElement("button");
         btn.className = "anat-btn";
         btn.onclick = () => focusHotspot(idx);
@@ -2066,8 +1908,6 @@
       document.getElementById("hud-txt").innerHTML =
         "💡 Bấm vào các số <strong>① ② ③</strong> trên mô hình (hoặc thẻ Giải phẫu bên dưới) để tự xoay &amp; phóng cận cảnh!";
       setCamPreset("iso");
-
-      renderSignalCards();
 
       document.querySelectorAll(".sb-item").forEach(el => {
         const ok = el.getAttribute("data-id") === id;
@@ -2109,7 +1949,7 @@
       document.getElementById("view-single-wrap").classList.toggle("hidden", overview);
       document.getElementById("view-mech-wrap").classList.toggle("hidden", !overview);
       setSidebar(!overview && !window.matchMedia("(max-width: 720px)").matches);
-      renderSignalCards();
+      document.getElementById("wave-example").classList.toggle("hidden", !overview);
       document.getElementById("main-area").scrollTop = 0;
     }
 
@@ -2147,7 +1987,7 @@
         heading.textContent = label;
         group.appendChild(heading);
       }
-      entries.forEach(({ item, role }) => {
+      entries.forEach(item => {
         const node = document.createElement("button");
         node.type = "button";
         node.className = "flow-node";
@@ -2155,34 +1995,30 @@
         node.innerHTML = '<img alt=""><span><strong></strong><small></small></span><em aria-hidden="true">↗</em>';
         node.querySelector("img").src = item.photoFiles[0];
         node.querySelector("strong").textContent = item.code;
-        node.querySelector("small").textContent = role || item.name;
+        node.querySelector("small").textContent = item.name;
         node.onclick = () => openPart(item.id, true);
         group.appendChild(node);
       });
       parent.appendChild(group);
     }
 
-    function renderFlow(mech) {
+    function renderPartGroups(mech) {
       const root = document.getElementById("flow-nodes");
-      const entries = mech.chain.map(id => ({ item: ITEM_MAP[id], role: mech.roles[id] }));
-      const logger = entries.find(entry => entry.item.code === "HYAIDL-01");
-      const terminal = entries.find(entry => entry.item.code === "HYAIRTK-01");
-      const imuFlow = mech.id === "MECH_IMU" && logger && terminal;
+      const items = mech.chain.map(id => ITEM_MAP[id]);
+      const logger = items.find(item => item.code === "HYAIDL-01");
+      const terminal = items.find(item => item.code === "HYAIRTK-01");
+      const measurementGroup = mech.id === "MECH_IMU" && logger && terminal;
       root.replaceChildren();
-      root.classList.toggle("flow-path", Boolean(imuFlow));
-      root.style.setProperty("--groups", imuFlow ? 3 : Math.min(3, entries.length));
-      document.getElementById("topology-title").textContent = imuFlow
-        ? "Từ cảm biến đến dữ liệu từ xa"
-        : "Linh kiện trong cơ chế";
-      document.getElementById("topology-note").textContent = imuFlow
-        ? "Luồng dữ liệu minh họa. Các cảm biến được gom theo chức năng. Cần sơ đồ của đúng đời máy để xác nhận dây và cổng."
-        : "Các khối minh họa vai trò trong cơ chế. Cần sơ đồ của đúng đời máy để xác nhận cách đấu nối.";
-      if (imuFlow) {
-        addFlowGroup(root, entries.filter(entry => entry !== logger && entry !== terminal), "Cảm biến");
+      root.style.setProperty("--groups", measurementGroup ? 3 : Math.min(3, items.length));
+      document.getElementById("topology-title").textContent = "Linh kiện theo chủ đề";
+      document.getElementById("topology-note").textContent =
+        "Các thiết bị được nhóm để tra cứu ảnh. Cách đấu nối và luồng dữ liệu trên máy chưa được xác nhận.";
+      if (measurementGroup) {
+        addFlowGroup(root, items.filter(item => item !== logger && item !== terminal), "Cảm biến");
         addFlowGroup(root, [logger], "Hộp ghi dữ liệu");
         addFlowGroup(root, [terminal], "Đầu cuối RTK / 4G");
       } else {
-        entries.forEach(entry => addFlowGroup(root, [entry]));
+        items.forEach(item => addFlowGroup(root, [item]));
       }
     }
 
@@ -2191,23 +2027,8 @@
       if (!mech) return;
       curMechId = mid;
       document.getElementById("mech-select").value = mid;
-      renderFlow(mech);
-
-      const pills = document.getElementById("step-pills");
-      pills.replaceChildren();
-      const names = ["Nhìn toàn chuỗi", ...mech.stages.map(([title]) => title)];
-      names.forEach((name, index) => {
-        const step = index - 1;
-        const button = document.createElement("button");
-        button.className = "st-pill";
-        button.setAttribute("data-st", String(step));
-        button.textContent = name;
-        button.onclick = () => focusMechStep(step);
-        pills.appendChild(button);
-      });
-
-      focusMechStep(-1);
-      renderSignalCards();
+      renderPartGroups(mech);
+      resetGroupCamera();
     }
 
     function setFilter(f) {
@@ -2323,7 +2144,7 @@
       });
       cv.addEventListener("dblclick", () => {
         if (isSingle) clearHotspot();
-        else focusMechStep(-1);
+        else resetGroupCamera();
       });
     }
 

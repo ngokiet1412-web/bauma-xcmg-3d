@@ -41,14 +41,6 @@ button:focus-visible, select:focus-visible, summary:focus-visible {
 .flow-nodes { display: grid; grid-template-columns: repeat(var(--groups, 3), minmax(0, 1fr)); gap: 10px 22px; }
 .flow-group { display: grid; align-content: start; gap: 6px; position: relative; min-width: 0; }
 .flow-group h4 { margin: 0 0 2px; font-size: 12px; font-weight: 650; color: var(--muted); }
-.flow-path .flow-group + .flow-group::before {
-  content: "→";
-  position: absolute;
-  color: var(--green);
-  font-size: 17px;
-  top: 40px;
-  left: -20px;
-}
 .flow-node {
   display: flex;
   align-items: center;
@@ -95,10 +87,14 @@ button:focus-visible, select:focus-visible, summary:focus-visible {
 .anatomy-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
 .sb-item { width: 100%; color: var(--text); text-align: left; font: inherit; }
 .part-details { display: grid; gap: 14px; }
+.pane-note { width: 100%; margin: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4; }
+.part-note { padding: 9px 12px; border-left: 2px solid var(--border); }
+#wave-example summary { cursor: pointer; font-size: 14px; font-weight: 650; }
+#wave-example .reference-note { margin: 10px 0; }
+#wave-example .big-scope { min-height: 175px; }
 .photo-viewport { touch-action: pan-y; }
 .photo-viewport.zoomed, canvas#c3d, canvas#cMech { touch-action: none; }
 .big-scope-hdr { flex-wrap: wrap; gap: 3px 10px; }
-.step-card[type="button"] { display: block; text-align: left; color: var(--text); font: inherit; cursor: pointer; }
 .hdr-right button[aria-pressed="true"] { background: var(--accent-soft); color: var(--text); border-color: var(--accent); }
 #scope-mode-lbl { color: #a5d8ff; }
 @media (max-width: 1024px) {
@@ -112,13 +108,12 @@ button:focus-visible, select:focus-visible, summary:focus-visible {
   .hdr-right .btn { min-height: 34px; padding-inline: 7px; font-size: 12px; }
   .overview .content-wrap, .content-wrap { padding: 14px 12px 22px; }
   .flow-nodes { grid-template-columns: 1fr; gap: 14px; }
-  .flow-path .flow-group + .flow-group::before { inset: -17px auto auto 12px; content: "↓"; }
-  .sidebar { position: absolute; top: 0; bottom: 0; left: 0; z-index: 25; width: min(89vw, 330px); }
+    .sidebar { position: absolute; top: 0; bottom: 0; left: 0; z-index: 25; width: min(89vw, 330px); }
   .app-body { position: relative; }
   .sticky-nav { position: static; padding: 9px 12px; }
   .comp-big-title { font-size: 16px; }
   .studio-card, .photo-inspector { height: 365px; }
-  .c-btn, .st-pill { min-height: 34px; }
+  .c-btn { min-height: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
